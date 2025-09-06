@@ -1,0 +1,17 @@
+{
+  "scriptId": "SET_YOUR_CONTAINER_BIND_SCRIPT_ID_HERE",
+  "rootDir": "./dist",
+  "parentId": "SET_YOUR_SPREADSHEET_ID_HERE",
+  "scriptExtensions": [
+    ".js",
+    ".gs"
+  ],
+  "htmlExtensions": [
+    ".html"
+  ],
+  "jsonExtensions": [
+    ".json"
+  ],
+  "filePushOrder": [],
+  "skipSubdirectories": false
+}
