@@ -123,3 +123,73 @@ function fetchOpenData() {
       .setValues(data);
   });
 }
+
+function getTableFromSheet() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const values = sheet.getDataRange().getValues();
+  const header = values.shift();
+
+  if (!header) {
+    return [];
+  }
+
+  const headerMapTable = {
+    ID: { propertyName: "id", type: "string" },
+    名称: { propertyName: "placeName", type: "string" },
+    所在地_連結表記: { propertyName: "address", type: "string" },
+    所在地_都道府県: { propertyName: "prefecture", type: "string" },
+    所在地_市区町村: { propertyName: "city", type: "string" },
+    設置位置: { propertyName: "location", type: "string" },
+    緯度: { propertyName: "latitude", type: "float" },
+    経度: { propertyName: "longitude", type: "float" },
+    車椅子使用者用トイレ有無: {
+      propertyName: "hasAccessibleRestroom",
+      type: "bool",
+    },
+    乳幼児用設備設置トイレ有無: {
+      propertyName: "hasFamilyRestroom",
+      type: "bool",
+    },
+  };
+
+  const strToBoolMapTable = {
+    有: true,
+    無: false,
+  };
+
+  const headerIndex = new Object();
+  header
+    .map((item, idx) => ({
+      headerName: item,
+      propertyName: headerMapTable[item]?.propertyName,
+      index: idx,
+      type: headerMapTable[item]?.type,
+    }))
+    .filter((item) => item.propertyName !== undefined)
+    .forEach((item) => {
+      headerIndex[item.index.toString()] = item;
+    });
+
+  const targetIndexies = Object.values(headerIndex).map((item) => item.index);
+
+  const data = values.map((row) => {
+    const obj = new Object();
+    row.forEach((item, idx) => {
+      if (targetIndexies.includes(idx)) {
+        if (headerIndex[idx].type === "bool") {
+          obj[headerIndex[idx].propertyName] =
+            strToBoolMapTable[item] !== undefined
+              ? strToBoolMapTable[item]
+              : false; // フロントエンド側でデータ不在 (=値不明) の考慮を責務外とするため null は適用せず false に丸める
+        } else if (headerIndex[idx].type === "float") {
+          obj[headerIndex[idx].propertyName] = parseFloat(item);
+        } else {
+          obj[headerIndex[idx].propertyName] = item;
+        }
+      }
+    });
+    return obj;
+  });
+
+  return data;
+}
