@@ -5,8 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run fix && tsc -b && vite build",
+    "fix": "npm run fix-lint && npm run fix-prettier",
+    "fix-lint": "eslint --fix",
+    "fix-prettier": "prettier --write .",
     "lint": "eslint .",
+    "prettier": "prettier .",
     "preview": "vite preview"
   },
   "dependencies": {
