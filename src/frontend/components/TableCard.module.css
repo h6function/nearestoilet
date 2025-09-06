@@ -1,0 +1,73 @@
+.card {
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px 0 black;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.cardContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.badges {
+  display: flex;
+  flex-direction: row;
+  height: 20px;
+}
+
+.badge {
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.badgeAccessible {
+  background-color: limegreen;
+}
+
+.badgeFamily {
+  background-color: darkorange;
+}
+
+.content {
+  display: flex;
+  flex-direction: row;
+}
+
+.location {
+  font-size: 20px;
+}
+
+.distance {
+  margin: auto;
+  margin-left: 10px;
+  margin-right: 0;
+  color: gray;
+  font-size: 12px;
+}
+
+.mapLink {
+  cursor: pointer;
+  border: solid;
+  border-width: 1px;
+  border-radius: 4px;
+  margin: auto;
+  margin-right: 16px;
+  padding: 2px 12px;
+  height: 32px;
+  color: #242424;
+  background-color: gray;
+  font-size: 16px;
+}
+
+.iconBoxArrowUpRight {
+  color: #242424;
+  width: 16px;
+  margin-left: 6px;
+}
