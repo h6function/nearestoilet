@@ -1,3 +1,3 @@
 function helloAppsScript() {
-  return 'Hello, Apps Script.'
+  return "Hello, Apps Script.";
 }
