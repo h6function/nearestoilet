@@ -1,0 +1,7 @@
+.table {
+  margin: 40px auto;
+  width: 90vw;
+  max-width: 480px;
+  display: grid;
+  gap: 20px;
+}
